@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            margin: 0;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 12px;
+            width: 650px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        img {
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        li {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .high {
+            color: green;
+            font-weight: bold;
+        }
+
+        .low {
+            color: red;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #2ecc71;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Detection Result</h1>
+
+    <div class="card">
+
+        <h2>Detected Image</h2>
+        <img src="{{ url_for('static', filename='results/' + image) }}" width="500">
+
+        <h3>Predictions</h3>
+
+        {% if predictions %}
+            <ul>
+                {% for p in predictions %}
+                    <li>
+                        <strong>{{ p.label }}</strong> →
+                        <span class="{% if p.confidence > 50 %}high{% else %}low{% endif %}">
+                            {{ p.confidence }}%
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No objects detected.</p>
+        {% endif %}
+
+        <a href="/" class="btn">⬅ Upload Another Image</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
